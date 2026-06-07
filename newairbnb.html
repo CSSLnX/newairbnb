@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb - Find Your Perfect Stay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF385C;
+            --text-dark: #222222;
+            --text-medium: #717171;
+            --text-light: #DDDDDD;
+            --border: #DDDDDD;
+            --bg-hover: #F7F7F7;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.08);
+            --shadow-md: 0 6px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-hover);
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .host-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 21px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .host-btn:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 5px 5px 12px;
+            border-radius: 21px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .user-menu:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-menu svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--text-light);
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+        }
+
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            overflow: hidden;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 48px 80px;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-badge svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .hero-destinations {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .hero-destination-chip {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 24px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-destination-chip:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .hero-search-wrapper {
+            max-width: 850px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px 8px 8px 24px;
+            box-shadow: var(--shadow-lg);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .search-bar:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .search-section {
+            padding: 14px 32px;
+            border-right: 1px solid var(--border);
+            flex: 1;
+        }
+
+        .search-section:last-of-type {
+            border-right: none;
+        }
+
+        .search-label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: var(--text-dark);
+        }
+
+        .search-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: transparent;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-medium);
+        }
+
+        .search-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .search-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 32px 80px 24px;
+            display: flex;
+            gap: 32px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 64px;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .category:hover {
+            background: var(--bg-hover);
+        }
+
+        .category.active {
+            border-bottom: 2px solid var(--text-dark);
+        }
+
+        .category-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .category-name {
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Properties Grid */
+        .properties {
+            padding: 32px 80px 80px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .property-card {
+            cursor: pointer;
+        }
+
+        .property-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 20/19;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.03);
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .favorite-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-dark);
+            stroke-width: 2;
+            transition: fill 0.2s ease, stroke 0.2s ease;
+        }
+
+        .favorite-btn.active svg {
+            fill: var(--primary);
+            stroke: var(--primary);
+        }
+
+        .property-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .property-location {
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .property-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 15px;
+        }
+
+        .property-rating svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-dark);
+        }
+
+        .property-distance {
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        .property-dates {
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        .property-price {
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .property-price span {
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-hover);
+            border-top: 1px solid var(--border);
+            padding: 48px 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-column a {
+            display: block;
+            font-size: 14px;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: text-decoration 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 0 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-banner {
+                height: 400px;
+            }
+
+            .hero-content {
+                padding: 32px 40px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-destinations {
+                flex-wrap: wrap;
+            }
+
+            .categories {
+                padding: 24px 40px;
+            }
+
+            .properties {
+                padding: 24px 40px 80px;
+            }
+
+            .footer {
+                padding: 48px 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 24px;
+            }
+
+            .hero-banner {
+                height: 360px;
+            }
+
+            .hero-content {
+                padding: 24px;
+            }
+
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+            }
+
+            .hero-destinations {
+                display: none;
+            }
+
+            .hero-search-wrapper {
+                max-width: 100%;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                border-radius: 24px;
+                padding: 16px;
+            }
+
+            .search-section {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 12px 0;
+            }
+
+            .search-section:last-of-type {
+                border-bottom: none;
+            }
+
+            .search-btn {
+                width: 100%;
+                height: 48px;
+                border-radius: 8px;
+                margin-top: 8px;
+            }
+
+            .categories {
+                padding: 24px 24px;
+                gap: 24px;
+            }
+
+            .properties {
+                padding: 24px 24px 80px;
+            }
+
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 16px;
+            }
+
+            .footer {
+                padding: 32px 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Loading Animation */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 1c2.008 0 3.463.963 4.751 3.269l.533 1.025c1.954 3.83 6.114 12.54 7.1 14.836l.145.353c.667 1.591.91 2.472.96 3.396l.01.415.001.228c0 4.062-2.877 6.478-6.357 6.478-2.224 0-4.556-1.258-6.709-3.386l-.257-.26-.172-.179h-.212l-.172.179-.257.26c-2.153 2.128-4.486 3.386-6.71 3.386C4.377 31 1.5 28.584 1.5 24.522l.001-.228.01-.415c.05-.924.293-1.805.96-3.396l.145-.353c.986-2.296 5.146-11.006 7.1-14.836l.533-1.025C11.537 1.963 12.992 1 15 1h1zm0 2h-1c-1.239 0-2.053.539-2.987 2.21l-.523 1.008c-1.926 3.776-6.06 12.43-7.031 14.692l-.345.836c-.427 1.071-.573 1.655-.605 2.23l-.009.33v.206c0 2.905 1.95 4.488 4.39 4.488 1.648 0 3.485-.99 5.29-2.717l.327-.324.294-.303.294.303.327.324c1.805 1.727 3.642 2.717 5.29 2.717 2.44 0 4.39-1.583 4.39-4.488v-.206l-.009-.33c-.032-.575-.178-1.159-.605-2.23l-.345-.836c-.971-2.262-5.105-10.916-7.031-14.692l-.523-1.008C19.053 3.539 18.239 3 17 3h-1z"/>
+                </svg>
+                Airbnb
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Stays</a>
+                <a href="#" class="nav-link">Experiences</a>
+                <a href="#" class="nav-link">Online Experiences</a>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="host-btn">
+                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 0a8 8 0 100 16A8 8 0 008 0zm0 2a6 6 0 110 12A6 6 0 018 2zm3 5H5v2h6V7z"/>
+                </svg>
+                Become a Host
+            </button>
+            <div class="user-menu">
+                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 2a6 6 0 100 12A6 6 0 008 2zm0 2a4 4 0 110 8A4 4 0 018 4zm0 9a8 8 0 100 16A8 8 0 008 13z"/>
+                </svg>
+                <div class="user-avatar">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&h=960&fit=crop" alt="Featured destination">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Featured Destination
+                </div>
+                <h1 class="hero-title">Discover your perfect escape</h1>
+                <p class="hero-subtitle">Explore handpicked stays in the world's most breathtaking locations, from tropical paradises to mountain retreats.</p>
+                <div class="hero-destinations">
+                    <div class="hero-destination-chip">Santorini</div>
+                    <div class="hero-destination-chip">Bali</div>
+                    <div class="hero-destination-chip">Malibu</div>
+                    <div class="hero-destination-chip">Tulum</div>
+                    <div class="hero-destination-chip">Aspen</div>
+                </div>
+                <div class="hero-search-wrapper">
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <div class="search-section">
+                            <div class="search-label">Where</div>
+                            <input type="text" class="search-input" placeholder="Search destinations">
+                        </div>
+                        <div class="search-section">
+                            <div class="search-label">Check in</div>
+                            <input type="text" class="search-input" placeholder="Add dates">
+                        </div>
+                        <div class="search-section">
+                            <div class="search-label">Check out</div>
+                            <input type="text" class="search-input" placeholder="Add dates">
+                        </div>
+                        <div class="search-section">
+                            <div class="search-label">Who</div>
+                            <input type="text" class="search-input" placeholder="Add guests">
+                        </div>
+                        <button class="search-btn">
+                            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 24a11 11 0 1 1 11-11 11.013 11.013 0 0 1-11 11zm0-20a9 9 0 1 0 9 9 9.01 9.01 0 0 0-9-9zm17 28h-6a1 1 0 0 1-.707-1.707l5-5a1 1 0 0 1 1.414 1.414L25.414 30H30a1 1 0 0 1 0 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="categories">
+        <div class="category active">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span class="category-name">Amazing views</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3l14 9-14 9V3z"/>
+            </svg>
+            <span class="category-name">Beachfront</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+            </svg>
+            <span class="category-name">Cabins</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            <span class="category-name">Tiny homes</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span class="category-name">Design</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+            </svg>
+            <span class="category-name">Countryside</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span class="category-name">Tropical</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            <span class="category-name">Mansions</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+            </svg>
+            <span class="category-name">Luxe</span>
+        </div>
+        <div class="category">
+            <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+            <span class="category-name">Fun</span>
+        </div>
+    </div>
+
+    <!-- Properties Grid -->
+    <section class="properties">
+        <div class="properties-grid" id="propertiesGrid">
+            <!-- Properties will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">AirCover</a>
+                <a href="#">Anti-discrimination</a>
+                <a href="#">Disability support</a>
+                <a href="#">Cancellation options</a>
+            </div>
+            <div class="footer-column">
+                <h4>Hosting</h4>
+                <a href="#">Airbnb your home</a>
+                <a href="#">AirCover for Hosts</a>
+                <a href="#">Hosting resources</a>
+                <a href="#">Community forum</a>
+                <a href="#">Hosting responsibly</a>
+            </div>
+            <div class="footer-column">
+                <h4>Airbnb</h4>
+                <a href="#">Newsroom</a>
+                <a href="#">New features</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Gift cards</a>
+            </div>
+            <div class="footer-column">
+                <h4>Community</h4>
+                <a href="#">Airbnb.org: disaster relief</a>
+                <a href="#">Combating discrimination</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Airbnb, Inc.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Property data with real Unsplash images
+        const properties = [
+            {
+                id: 1,
+                image: "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800&h=760&fit=crop",
+                location: "Malibu, California",
+                distance: "2,456 miles away",
+                dates: "Nov 12-17",
+                rating: 4.98,
+                price: 450
+            },
+            {
+                id: 2,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=760&fit=crop",
+                location: "Santorini, Greece",
+                distance: "5,892 miles away",
+                dates: "Dec 1-6",
+                rating: 4.95,
+                price: 380
+            },
+            {
+                id: 3,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=760&fit=crop",
+                location: "Tulum, Mexico",
+                distance: "1,876 miles away",
+                dates: "Jan 8-13",
+                rating: 4.92,
+                price: 295
+            },
+            {
+                id: 4,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=760&fit=crop",
+                location: "Bali, Indonesia",
+                distance: "9,234 miles away",
+                dates: "Feb 15-20",
+                rating: 4.97,
+                price: 185
+            },
+            {
+                id: 5,
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=760&fit=crop",
+                location: "Lake Como, Italy",
+                distance: "5,432 miles away",
+                dates: "Mar 3-8",
+                rating: 4.94,
+                price: 520
+            },
+            {
+                id: 6,
+                image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=760&fit=crop",
+                location: "Aspen, Colorado",
+                distance: "1,234 miles away",
+                dates: "Dec 20-25",
+                rating: 4.99,
+                price: 890
+            },
+            {
+                id: 7,
+                image: "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&h=760&fit=crop",
+                location: "Kyoto, Japan",
+                distance: "6,789 miles away",
+                dates: "Apr 10-15",
+                rating: 4.96,
+                price: 340
+            },
+            {
+                id: 8,
+                image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=760&fit=crop",
+                location: "Cape Town, South Africa",
+                distance: "8,456 miles away",
+                dates: "May 5-10",
+                rating: 4.93,
+                price: 275
+            },
+            {
+                id: 9,
+                image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&h=760&fit=crop",
+                location: "Amalfi Coast, Italy",
+                distance: "5,567 miles away",
+                dates: "Jun 1-6",
+                rating: 4.91,
+                price: 465
+            },
+            {
+                id: 10,
+                image: "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=800&h=760&fit=crop",
+                location: "Whistler, Canada",
+                distance: "2,345 miles away",
+                dates: "Jan 20-25",
+                rating: 4.98,
+                price: 620
+            },
+            {
+                id: 11,
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&h=760&fit=crop",
+                location: "Dubrovnik, Croatia",
+                distance: "4,890 miles away",
+                dates: "Jul 8-13",
+                rating: 4.94,
+                price: 310
+            },
+            {
+                id: 12,
+                image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&h=760&fit=crop",
+                location: "Queenstown, New Zealand",
+                distance: "7,890 miles away",
+                dates: "Aug 15-20",
+                rating: 4.97,
+                price: 425
+            }
+        ];
+
+        // Render properties
+        function renderProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = properties.map(property => `
+                <div class="property-card" data-id="${property.id}">
+                    <div class="property-image">
+                        <img src="${property.image}" alt="${property.location}" loading="lazy">
+                        <div class="favorite-btn" onclick="toggleFavorite(event, this)">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-location">
+                            <span>${property.location}</span>
+                            <div class="property-rating">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <span>${property.rating}</span>
+                            </div>
+                        </div>
+                        <div class="property-distance">${property.distance}</div>
+                        <div class="property-dates">${property.dates}</div>
+                        <div class="property-price"><span>$${property.price}</span> night</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle favorite
+        function toggleFavorite(event, btn) {
+            event.stopPropagation();
+            btn.classList.toggle('active');
+        }
+
+        // Category selection
+        document.querySelectorAll('.category').forEach(category => {
+            category.addEventListener('click', function() {
+                document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Initialize
+        renderProperties();
+    </script>
+</body>
+</html>
